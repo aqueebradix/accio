@@ -461,16 +461,16 @@
     </button>
 
     <div id="modal-invoice-view">
-      <p class="invoice-header">Invoice from Accio Work</p>
+      <p class="invoice-header">Complete your payment</p>
       <p class="invoice-amount" id="invoice-amount"></p>
       <div class="invoice-meta">
         <div class="invoice-meta-row"><span>Description</span><span id="invoice-desc"></span></div>
-        <div class="invoice-meta-row"><span>Invoice number</span><span id="invoice-number"></span></div>
-        <div class="invoice-meta-row"><span>Due date</span><span id="invoice-due"></span></div>
+        <div class="invoice-meta-row"><span>Order number</span><span id="invoice-number"></span></div>
       </div>
       <div class="invoice-payment-method">
-        <span class="invoice-pm-label">Paying with</span>
-        <div class="invoice-pm-card">
+        <span class="invoice-pm-label" id="invoice-pm-label">Paying with</span>
+
+        <div class="invoice-pm-card" id="invoice-pm-saved">
           <span class="invoice-pm-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
           </span>
@@ -478,9 +478,25 @@
           <span class="invoice-pm-number" id="invoice-pm-number"></span>
           <span class="invoice-pm-expiry" id="invoice-pm-expiry"></span>
         </div>
+
+        <div class="invoice-pm-form" id="invoice-pm-form" hidden>
+          <div class="form-field">
+            <input type="text" id="invoice-card-number" value="4242 4242 4242 4242" placeholder="Card number">
+          </div>
+          <div class="form-row">
+            <div class="form-field wide">
+              <input type="text" id="invoice-card-name" value="Alex Carter" placeholder="Name on card">
+            </div>
+            <div class="form-field">
+              <input type="text" id="invoice-card-expiry" value="12/29" placeholder="MM/YY">
+            </div>
+            <div class="form-field">
+              <input type="text" id="invoice-card-cvv" value="123" placeholder="CVV">
+            </div>
+          </div>
+        </div>
       </div>
       <div class="invoice-actions">
-        <button class="btn-ghost" id="invoice-download">Download invoice</button>
         <button class="btn-black" id="invoice-pay">Pay now</button>
       </div>
     </div>

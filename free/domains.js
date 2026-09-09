@@ -102,13 +102,14 @@
   const invoiceAmountEl = document.getElementById('invoice-amount');
   const invoiceDescEl = document.getElementById('invoice-desc');
   const invoiceNumberEl = document.getElementById('invoice-number');
-  const invoiceDueEl = document.getElementById('invoice-due');
+  const invoicePmLabelEl = document.getElementById('invoice-pm-label');
+  const invoicePmSavedEl = document.getElementById('invoice-pm-saved');
+  const invoicePmFormEl = document.getElementById('invoice-pm-form');
   const invoicePmBrandEl = document.getElementById('invoice-pm-brand');
   const invoicePmNumberEl = document.getElementById('invoice-pm-number');
   const invoicePmExpiryEl = document.getElementById('invoice-pm-expiry');
   const invoicePayBtn = document.getElementById('invoice-pay');
   const invoiceCloseBtn = document.getElementById('payment-close');
-  const invoiceDownloadBtn = document.getElementById('invoice-download');
 
   /* ---------- Helpers ---------- */
   function fmtMoney(n) {
@@ -526,13 +527,18 @@
     modalSuccessViewEl.hidden = true;
     invoiceAmountEl.textContent = fmtMoney(amount);
     invoiceDescEl.textContent = description;
-    invoiceNumberEl.textContent = 'INV-' + Math.floor(100000 + Math.random() * 900000);
-    const due = new Date();
-    due.setDate(due.getDate() + 7);
-    invoiceDueEl.textContent = fmtDate(due);
-    invoicePmBrandEl.textContent = state.savedCard.brand;
-    invoicePmNumberEl.textContent = '•••• ' + state.savedCard.last4;
-    invoicePmExpiryEl.textContent = 'Expires ' + state.savedCard.expiry;
+    invoiceNumberEl.textContent = 'ORD-' + Math.floor(100000 + Math.random() * 900000);
+
+    const hasSavedCard = state.isPaidPlan;
+    invoicePmSavedEl.hidden = !hasSavedCard;
+    invoicePmFormEl.hidden = hasSavedCard;
+    invoicePmLabelEl.textContent = hasSavedCard ? 'Paying with' : 'Add a card to pay with';
+    if (hasSavedCard) {
+      invoicePmBrandEl.textContent = state.savedCard.brand;
+      invoicePmNumberEl.textContent = '•••• ' + state.savedCard.last4;
+      invoicePmExpiryEl.textContent = 'Expires ' + state.savedCard.expiry;
+    }
+
     paymentModalEl.classList.remove('closing');
     paymentModalEl.hidden = false;
   }
@@ -572,7 +578,6 @@
   });
   modalDoneBtn.addEventListener('click', closePaymentModal);
   invoiceCloseBtn.addEventListener('click', closePaymentModal);
-  invoiceDownloadBtn.addEventListener('click', () => {});
   paymentModalEl.addEventListener('click', (e) => {
     if (e.target === paymentModalEl) closePaymentModal();
   });
