@@ -273,7 +273,7 @@
     regStateEl.value = 'TX';
     regPostalEl.value = '78701';
     regCountryEl.value = 'United States';
-    regConsentEl.checked = false;
+    regConsentEl.checked = true;
 
     showView('register');
   }
