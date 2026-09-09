@@ -20,15 +20,30 @@
   /* ---------- State ---------- */
   const state = {
     hasRegisteredFirstDomain: false,
+    isPaidPlan: false,
     domains: [],
     view: 'idle', // idle | results | register | success | manage
     currentQuery: '',
+    currentBase: '',
+    currentTypedTld: null,
     pendingRegistration: null,
+    savedCard: { brand: 'Visa', last4: '4242', expiry: '12/27' },
   };
 
   let pendingPayAction = null;
   let pendingCloseCallback = null;
   let openDotsIdx = null;
+
+  /* Exposed so other entry points (e.g. the chat-view domain upsell card)
+     can mark the user as paid once they subscribe, and have the Domains
+     tab reflect it immediately if results are already on screen. */
+  window.markPlanPaid = function () {
+    state.isPaidPlan = true;
+    if (state.currentBase) {
+      renderHero(state.currentBase);
+      renderResultsList(state.currentBase, state.currentTypedTld);
+    }
+  };
 
   /* ---------- Elements ---------- */
   const myDomainsCardEl = document.getElementById('my-domains-card');
@@ -88,6 +103,9 @@
   const invoiceDescEl = document.getElementById('invoice-desc');
   const invoiceNumberEl = document.getElementById('invoice-number');
   const invoiceDueEl = document.getElementById('invoice-due');
+  const invoicePmBrandEl = document.getElementById('invoice-pm-brand');
+  const invoicePmNumberEl = document.getElementById('invoice-pm-number');
+  const invoicePmExpiryEl = document.getElementById('invoice-pm-expiry');
   const invoicePayBtn = document.getElementById('invoice-pay');
   const invoiceCloseBtn = document.getElementById('payment-close');
   const invoiceDownloadBtn = document.getElementById('invoice-download');
@@ -153,7 +171,7 @@
   /* ---------- Rendering: hero TLD card ---------- */
   function renderHero(base) {
     const domain = base + HERO.tld;
-    const free = !state.hasRegisteredFirstDomain;
+    const free = state.isPaidPlan;
     const priceMain = free ? 'Free' : fmtMoney(HERO.freeRenew) + '/yr';
     const priceSub = free ? `then ${fmtMoney(HERO.freeRenew)}/yr` : '';
 
@@ -162,7 +180,7 @@
         <div class="hero-tld-name-row">
           <span class="hero-tld-name">${domain}</span>
           ${free ? freeBadge() : ''}
-          <span class="pro-chip">Pro</span>
+          ${free ? '<span class="pro-chip">Pro</span>' : ''}
         </div>
         <span class="hero-tld-sub">Recommended</span>
       </div>
@@ -171,10 +189,12 @@
           <span class="price-main">${priceMain}</span>
           ${priceSub ? `<span class="price-sub">${priceSub}</span>` : ''}
         </div>
-        <button type="button" class="btn-black">Register →</button>
+        ${free
+          ? '<button type="button" class="btn-black">Register →</button>'
+          : '<div class="hero-tld-actions"><button type="button" class="btn-black">Register →</button><button type="button" class="btn-ghost hero-claim-pro-btn">Claim free with Pro</button></div>'}
       </div>`;
 
-    heroTldCardEl.querySelector('button').addEventListener('click', () => {
+    heroTldCardEl.querySelector('.btn-black').addEventListener('click', () => {
       openRegister({
         domain,
         isFree: free,
@@ -182,6 +202,17 @@
         renewPrice: HERO.freeRenew,
       });
     });
+
+    const claimProBtn = heroTldCardEl.querySelector('.hero-claim-pro-btn');
+    if (claimProBtn) {
+      claimProBtn.addEventListener('click', () => {
+        if (typeof window.openPricingModal !== 'function') return;
+        window.openPricingModal(() => {
+          window.markPlanPaid();
+          if (typeof window.goToDomains === 'function') window.goToDomains();
+        });
+      });
+    }
   }
 
   /* ---------- Rendering: results list ---------- */
@@ -216,7 +247,7 @@
     const storeVariations = [`get${base}`, `${base}hq`];
     storeVariations.forEach((variantBase) => {
       const domain = variantBase + HERO.tld;
-      const free = !state.hasRegisteredFirstDomain;
+      const free = state.isPaidPlan;
       const priceMain = free ? 'Free' : fmtMoney(HERO.freeRenew) + '/yr';
       const priceSub = free ? `then ${fmtMoney(HERO.freeRenew)}/yr` : '';
 
@@ -247,6 +278,8 @@
     const { base, typedTld } = parseQuery(raw);
     if (!base) return;
     state.currentQuery = raw;
+    state.currentBase = base;
+    state.currentTypedTld = typedTld;
     renderHero(base);
     renderResultsList(base, typedTld);
     showView('results');
@@ -327,13 +360,6 @@
           <span class="domain-expiry${flash ? ' expiry-flash' : ''}">Expiry ${fmtDate(d.expiry)}</span>
         </div>
         <div class="domain-actions">
-          <div class="autorenew-toggle">
-            <span class="autorenew-label">Auto-renew</span>
-            <label class="switch">
-              <input type="checkbox" class="autorenew-input" ${d.autoRenew ? 'checked' : ''}>
-              <span class="switch-track"></span>
-            </label>
-          </div>
           <button type="button" class="domain-action-btn primary manage-btn">Manage domain</button>
           <button type="button" class="domain-action-btn renew-btn">Renew</button>
           <div class="dots-menu-wrap">
@@ -342,10 +368,6 @@
             </button>
           </div>
         </div>`;
-
-      row.querySelector('.autorenew-input').addEventListener('change', (e) => {
-        d.autoRenew = e.target.checked;
-      });
 
       row.querySelector('.manage-btn').addEventListener('click', () => {
         openManageDomain(idx);
@@ -508,6 +530,9 @@
     const due = new Date();
     due.setDate(due.getDate() + 7);
     invoiceDueEl.textContent = fmtDate(due);
+    invoicePmBrandEl.textContent = state.savedCard.brand;
+    invoicePmNumberEl.textContent = '•••• ' + state.savedCard.last4;
+    invoicePmExpiryEl.textContent = 'Expires ' + state.savedCard.expiry;
     paymentModalEl.classList.remove('closing');
     paymentModalEl.hidden = false;
   }

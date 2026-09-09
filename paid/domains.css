@@ -519,10 +519,19 @@
 .invoice-header { font-size: 14px; font-weight: 600; color: var(--text-secondary); margin: 0 0 10px; }
 .invoice-amount { font-size: 36px; font-weight: 800; color: var(--text-primary); margin: 0 0 24px; }
 
-.invoice-meta { display: flex; flex-direction: column; gap: 10px; padding: 18px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 24px; }
+.invoice-meta { display: flex; flex-direction: column; gap: 10px; padding: 18px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 20px; }
 .invoice-meta-row { display: flex; align-items: center; justify-content: space-between; font-size: 13.5px; }
 .invoice-meta-row span:first-child { color: var(--text-secondary); }
 .invoice-meta-row span:last-child { color: var(--text-primary); font-weight: 600; text-align: right; }
+
+.invoice-payment-method { display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; }
+.invoice-pm-label { font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+.invoice-pm-card { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--gray-bg); }
+.invoice-pm-icon { display: flex; color: var(--text-secondary); flex-shrink: 0; }
+.invoice-pm-icon svg { width: 22px; height: 22px; }
+.invoice-pm-brand { font-size: 13.5px; font-weight: 700; color: var(--text-primary); }
+.invoice-pm-number { font-size: 13.5px; color: var(--text-secondary); }
+.invoice-pm-expiry { font-size: 12.5px; color: var(--text-secondary); margin-left: auto; }
 
 .invoice-actions { display: flex; gap: 10px; }
 .invoice-actions .btn-ghost, .invoice-actions .btn-black { flex: 1; text-align: center; }
