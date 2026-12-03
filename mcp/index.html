@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accio Work</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="mcp.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- ===================== SIDEBAR ===================== -->
+  <aside class="sidebar">
+
+    <div class="sidebar-topbar">
+      <button class="icon-btn" title="Toggle sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"></rect><line x1="9.5" y1="4" x2="9.5" y2="20"></line></svg>
+      </button>
+      <button class="icon-btn" title="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      </button>
+    </div>
+
+    <div class="logo">
+      <img class="logo-image" src="assets/accio-work-logo.png" alt="Accio Work">
+    </div>
+
+    <nav class="nav-main">
+      <a class="nav-item" data-tab="new-task">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg></span>
+        <span class="nav-label">New task</span>
+      </a>
+      <a class="nav-item" data-tab="agents">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></span>
+        <span class="nav-label">Agents</span>
+      </a>
+      <a class="nav-item" data-tab="plugins">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v3"></path><path d="M16 3v3"></path><path d="M3 12h3"></path><path d="M18 12h3"></path><path d="M12.5 8H14a2 2 0 0 1 2 2v1.5a1.5 1.5 0 0 0 1.5 1.5H19a2 2 0 0 1 2 2v.5a2 2 0 0 1-2 2h-.5a1.5 1.5 0 0 0-1.5 1.5V21a2 2 0 0 1-2 2h-1.5a1.5 1.5 0 0 1-1.5-1.5V19a2 2 0 0 0-2-2H10a2 2 0 0 1-2-2v-1.5A1.5 1.5 0 0 0 6.5 12H5a2 2 0 0 1-2-2v-.5a2 2 0 0 1 2-2h1.5A1.5 1.5 0 0 0 8 6V4.5A1.5 1.5 0 0 1 9.5 3H11a2 2 0 0 1 2 2v1.5A1.5 1.5 0 0 0 12.5 8Z"></path></svg></span>
+        <span class="nav-label">Plugins</span>
+      </a>
+      <a class="nav-item" data-tab="scheduled">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15.5 14"></polyline></svg></span>
+        <span class="nav-label">Scheduled Tasks</span>
+      </a>
+      <a class="nav-item" data-tab="channels">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="12" r="3"></circle><path d="M8.6 7.4 15.4 10.6"></path><path d="M8.6 16.6 15.4 13.4"></path></svg></span>
+        <span class="nav-label">Channels</span>
+      </a>
+      <a class="nav-item" data-tab="mobile">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"></rect><line x1="11" y1="18.5" x2="13" y2="18.5"></line></svg></span>
+        <span class="nav-label">Mobile</span>
+        <span class="badge">Beta</span>
+      </a>
+      <a class="nav-item" data-tab="knowledge">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 18.5a4.5 4.5 0 0 1-.5-8.98 5.5 5.5 0 0 1 10.7-2.13A4.5 4.5 0 0 1 17.5 18.5h-11Z"></path></svg></span>
+        <span class="nav-label">Knowledge Base</span>
+      </a>
+    </nav>
+
+    <div class="tasks-section">
+      <div class="section-heading">
+        <span>Tasks</span>
+        <button class="icon-btn small" title="Filter">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"></line><circle cx="9" cy="6" r="2" fill="#fff"></circle><line x1="4" y1="12" x2="20" y2="12"></line><circle cx="15" cy="12" r="2" fill="#fff"></circle><line x1="4" y1="18" x2="20" y2="18"></line><circle cx="11" cy="18" r="2" fill="#fff"></circle></svg>
+        </button>
+      </div>
+      <div class="task-agent">
+        <span class="agent-avatar">A</span>
+        <span>Accio Assistant</span>
+      </div>
+      <div class="task-item" id="task-shopify-setup">
+        <span>Shopify store setup</span>
+        <span class="task-time">5d</span>
+      </div>
+    </div>
+
+    <div class="teams-section">
+      <span>Teams</span>
+      <span class="badge">Beta</span>
+    </div>
+
+    <div class="sidebar-spacer"></div>
+
+    <div class="sidebar-bottom">
+      <button class="share-earn">
+        <span class="gift-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"></rect><rect x="5" y="12" width="14" height="9" rx="1"></rect><line x1="12" y1="8" x2="12" y2="21"></line><path d="M12 8c-1.5-3-6-3.5-6-1s2.7 1 6 1Z"></path><path d="M12 8c1.5-3 6-3.5 6-1s-2.7 1-6 1Z"></path></svg>
+        </span>
+        <span class="share-earn-text">
+          <span class="share-title">Share &amp; Earn</span>
+          <span class="share-sub">Get up to 1,200 Credits</span>
+        </span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+
+      <div class="user-row">
+        <span class="avatar">A</span>
+        <span class="user-name">Alex Carter</span>
+        <button class="upgrade-btn">Pro</button>
+        <button class="icon-btn small user-chevron" title="Account menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===================== MAIN ===================== -->
+  <main class="main">
+    <div class="main-topbar">
+      <span class="topbar-title" id="topbar-title" hidden></span>
+      <div class="topbar-actions">
+        <button class="update-btn">Update</button>
+        <button class="icon-btn" title="Support">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13v-1a8 8 0 0 1 16 0v1"></path><rect x="2.5" y="13" width="4.5" height="6" rx="1.5"></rect><rect x="17" y="13" width="4.5" height="6" rx="1.5"></rect><path d="M20.5 19.5a4 4 0 0 1-4 3.5h-2.5"></path></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="main-content mcp-content">
+
+      <div id="generic-view" class="generic-view" hidden>
+        <h1 class="page-title" id="generic-title"></h1>
+      </div>
+
+      <div id="chat-view" class="mcp-chat">
+        <div class="mcp-scroll" id="mcp-scroll">
+          <div class="mcp-thread" id="mcp-thread">
+
+            <!-- Seeded history: the store was just published, assistant offers a domain -->
+            <div class="mcp-assistant">
+              <div class="chat-agent-row">
+                <span class="agent-avatar chat-agent-avatar">A</span>
+                <span class="chat-agent-name">Accio Assistant</span>
+              </div>
+              <button type="button" class="worked-pill">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                Worked for 17m 40s
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+
+              <div class="chat-body mcp-body">
+                <p>Here's where things stand — the core of your request is <strong>done</strong>.</p>
+
+                <h3 class="chat-heading"><span class="chat-heading-icon done">✓</span> Completed: product found &amp; published</h3>
+                <p>I sourced a real product from an actual supplier listing (Alibaba — Ningbo Pailite Electronics Co., Ltd, an assessed 14-year supplier) and published it to your store <strong>reeieh-11.myshopify.com</strong>:</p>
+                <ul class="chat-list">
+                  <li><strong>Product:</strong> Stainless Steel Electric Milk Frother – Handheld Battery-Powered Coffee Foam Whisk</li>
+                  <li><strong>Status:</strong> ACTIVE · <strong>Price:</strong> ₹599 · <strong>Handle:</strong> <code>stainless-steel-electric-milk-frother</code></li>
+                  <li><strong>Published to:</strong> Online Store channel — verified ACTIVE with image and variant</li>
+                </ul>
+
+                <p>Your store is live, but it's still on a <code class="inline-code">myshopify.com</code> address. Want a real one like <strong>alex.store</strong>? I can search, register and connect a domain for you right here in the chat.</p>
+
+                <div class="mcp-chips">
+                  <button type="button" class="mcp-chip">Find a domain for my store</button>
+                  <button type="button" class="mcp-chip">Check alex.store</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="mcp-composer">
+          <form class="mcp-input-bar" id="mcp-form" autocomplete="off">
+            <textarea id="mcp-input" rows="1" placeholder="Ask anything… (@ to reference files)" aria-label="Message"></textarea>
+            <div class="mcp-toolbar">
+              <button type="button" class="icon-btn small" title="Add">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              </button>
+              <span class="chat-toolbar-pill">Ask <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+              <span class="chat-toolbar-pill">Auto <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+              <span class="mcp-connector-pill" title="Domains MCP server connected">
+                <span class="mcp-dot"></span>
+                Domains MCP
+              </span>
+              <div class="chat-toolbar-spacer"></div>
+              <button type="submit" class="chat-send-btn" id="mcp-send" title="Send">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="6 11 12 5 18 11"></polyline></svg>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+</div>
+
+<!-- ============ PAYMENT MODAL ============ -->
+<div id="payment-modal" class="modal-backdrop" hidden>
+  <div class="modal-card">
+    <button class="modal-close" id="payment-close" aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+
+    <p class="invoice-header">Complete your payment</p>
+    <p class="invoice-amount" id="invoice-amount"></p>
+    <div class="invoice-meta">
+      <div class="invoice-meta-row"><span>Description</span><span id="invoice-desc"></span></div>
+      <div class="invoice-meta-row"><span>Order number</span><span id="invoice-number"></span></div>
+    </div>
+    <div class="invoice-payment-method">
+      <span class="invoice-pm-label">Paying with</span>
+      <div class="invoice-pm-card">
+        <span class="invoice-pm-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+        </span>
+        <span class="invoice-pm-brand" id="invoice-pm-brand"></span>
+        <span class="invoice-pm-number" id="invoice-pm-number"></span>
+        <span class="invoice-pm-expiry" id="invoice-pm-expiry"></span>
+      </div>
+    </div>
+    <div class="invoice-actions">
+      <button class="btn-black" id="invoice-pay">Pay now</button>
+    </div>
+  </div>
+</div>
+
+<script src="mcp.js"></script>
+</body>
+</html>
