@@ -40,13 +40,13 @@ html, body {
 
 .flow-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
   width: 100%;
-  max-width: 1120px;
+  max-width: 800px;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 720px) {
   .flow-grid { grid-template-columns: minmax(0, 420px); justify-content: center; }
 }
 
@@ -94,3 +94,35 @@ html, body {
 }
 .flow-cta svg { width: 15px; height: 15px; transition: transform 0.15s ease; }
 .flow-card:hover .flow-cta svg { transform: translateX(3px); }
+
+.other-ways {
+  width: 100%;
+  max-width: 800px;
+  margin-top: 56px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+.other-ways-title {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.other-ways-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+}
+.other-ways-list a {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--border-strong);
+}
+.other-ways-list a:hover { color: var(--text-primary); text-decoration-color: var(--text-primary); }

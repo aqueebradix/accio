@@ -47,6 +47,8 @@
 }
 .btn-black:hover { background: #000; }
 .btn-black:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-black.is-success:disabled { opacity: 1; background: var(--green); cursor: default; }
+.btn-black svg { width: 15px; height: 15px; vertical-align: -2px; margin-right: 6px; }
 
 .btn-ghost {
   border: 1px solid var(--border-strong);

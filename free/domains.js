@@ -112,6 +112,8 @@
   const invoiceCloseBtn = document.getElementById('payment-close');
 
   /* ---------- Helpers ---------- */
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
   function fmtMoney(n) {
     return '$' + (Math.round(n * 100) / 100).toString();
   }
@@ -273,11 +275,21 @@
   }
 
   /* ---------- Search ---------- */
-  searchFormEl.addEventListener('submit', (e) => {
+  let searching = false;
+  searchFormEl.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (searching) return;
     const raw = searchInputEl.value;
     const { base, typedTld } = parseQuery(raw);
     if (!base) return;
+    searching = true;
+    const searchBtn = searchFormEl.querySelector('.search-submit');
+    searchBtn.disabled = true;
+    searchBtn.innerHTML = '<span class="btn-spin"></span>Searching…';
+    await wait(900);
+    searchBtn.disabled = false;
+    searchBtn.textContent = 'Search';
+    searching = false;
     state.currentQuery = raw;
     state.currentBase = base;
     state.currentTypedTld = typedTld;
@@ -312,11 +324,18 @@
     showView(state.currentQuery ? 'results' : 'idle');
   });
 
-  registerFormEl.addEventListener('submit', (e) => {
+  let registering = false;
+  registerFormEl.addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (!regConsentEl.checked) return;
+    if (!regConsentEl.checked || registering) return;
     const { domain, isFree, payPrice, renewPrice } = state.pendingRegistration;
     if (isFree) {
+      registering = true;
+      registerSubmitEl.disabled = true;
+      registerSubmitEl.innerHTML = '<span class="btn-spin"></span>Registering your domain…';
+      await wait(1700);
+      registering = false;
+      registerSubmitEl.disabled = false;
       completeRegistration(domain, renewPrice);
     } else {
       openPaymentModal({
@@ -539,6 +558,10 @@
       invoicePmExpiryEl.textContent = 'Expires ' + state.savedCard.expiry;
     }
 
+    invoicePayBtn.className = 'btn-black';
+    invoicePayBtn.disabled = false;
+    invoicePayBtn.textContent = 'Pay now';
+
     paymentModalEl.classList.remove('closing');
     paymentModalEl.hidden = false;
   }
@@ -566,7 +589,17 @@
     modalSuccessMessageEl.textContent = message;
   }
 
-  invoicePayBtn.addEventListener('click', () => {
+  let payProcessing = false;
+  invoicePayBtn.addEventListener('click', async () => {
+    if (payProcessing || !pendingPayAction) return;
+    payProcessing = true;
+    invoicePayBtn.disabled = true;
+    invoicePayBtn.innerHTML = '<span class="btn-spin"></span>Processing payment…';
+    await wait(2000);
+    invoicePayBtn.classList.add('is-success');
+    invoicePayBtn.innerHTML = CHECK_SVG + 'Payment successful';
+    await wait(800);
+    payProcessing = false;
     const action = pendingPayAction;
     pendingPayAction = null;
     const result = action ? action() : null;
@@ -577,9 +610,9 @@
     }
   });
   modalDoneBtn.addEventListener('click', closePaymentModal);
-  invoiceCloseBtn.addEventListener('click', closePaymentModal);
+  invoiceCloseBtn.addEventListener('click', () => { if (!payProcessing) closePaymentModal(); });
   paymentModalEl.addEventListener('click', (e) => {
-    if (e.target === paymentModalEl) closePaymentModal();
+    if (e.target === paymentModalEl && !payProcessing) closePaymentModal();
   });
 
   /* ---------- Init ---------- */

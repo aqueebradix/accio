@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accio Work</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="mcp.css">
+<link rel="stylesheet" href="pricing.css">
+<link rel="stylesheet" href="checkout.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- ===================== SIDEBAR ===================== -->
+  <aside class="sidebar">
+
+    <div class="sidebar-topbar">
+      <button class="icon-btn" title="Toggle sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"></rect><line x1="9.5" y1="4" x2="9.5" y2="20"></line></svg>
+      </button>
+      <button class="icon-btn" title="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      </button>
+    </div>
+
+    <div class="logo">
+      <img class="logo-image" src="assets/accio-work-logo.png" alt="Accio Work">
+    </div>
+
+    <nav class="nav-main">
+      <a class="nav-item" data-tab="new-task">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg></span>
+        <span class="nav-label">New task</span>
+      </a>
+      <a class="nav-item" data-tab="agents">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></span>
+        <span class="nav-label">Agents</span>
+      </a>
+      <a class="nav-item" data-tab="plugins">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v3"></path><path d="M16 3v3"></path><path d="M3 12h3"></path><path d="M18 12h3"></path><path d="M12.5 8H14a2 2 0 0 1 2 2v1.5a1.5 1.5 0 0 0 1.5 1.5H19a2 2 0 0 1 2 2v.5a2 2 0 0 1-2 2h-.5a1.5 1.5 0 0 0-1.5 1.5V21a2 2 0 0 1-2 2h-1.5a1.5 1.5 0 0 1-1.5-1.5V19a2 2 0 0 0-2-2H10a2 2 0 0 1-2-2v-1.5A1.5 1.5 0 0 0 6.5 12H5a2 2 0 0 1-2-2v-.5a2 2 0 0 1 2-2h1.5A1.5 1.5 0 0 0 8 6V4.5A1.5 1.5 0 0 1 9.5 3H11a2 2 0 0 1 2 2v1.5A1.5 1.5 0 0 0 12.5 8Z"></path></svg></span>
+        <span class="nav-label">Plugins</span>
+      </a>
+      <a class="nav-item" data-tab="scheduled">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15.5 14"></polyline></svg></span>
+        <span class="nav-label">Scheduled Tasks</span>
+      </a>
+      <a class="nav-item" data-tab="channels">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="12" r="3"></circle><path d="M8.6 7.4 15.4 10.6"></path><path d="M8.6 16.6 15.4 13.4"></path></svg></span>
+        <span class="nav-label">Channels</span>
+      </a>
+      <a class="nav-item" data-tab="mobile">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"></rect><line x1="11" y1="18.5" x2="13" y2="18.5"></line></svg></span>
+        <span class="nav-label">Mobile</span>
+        <span class="badge">Beta</span>
+      </a>
+      <a class="nav-item" data-tab="knowledge">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 18.5a4.5 4.5 0 0 1-.5-8.98 5.5 5.5 0 0 1 10.7-2.13A4.5 4.5 0 0 1 17.5 18.5h-11Z"></path></svg></span>
+        <span class="nav-label">Knowledge Base</span>
+      </a>
+    </nav>
+
+    <div class="tasks-section">
+      <div class="section-heading">
+        <span>Tasks</span>
+        <button class="icon-btn small" title="Filter">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"></line><circle cx="9" cy="6" r="2" fill="#fff"></circle><line x1="4" y1="12" x2="20" y2="12"></line><circle cx="15" cy="12" r="2" fill="#fff"></circle><line x1="4" y1="18" x2="20" y2="18"></line><circle cx="11" cy="18" r="2" fill="#fff"></circle></svg>
+        </button>
+      </div>
+      <div class="task-agent">
+        <span class="agent-avatar">A</span>
+        <span>Accio Assistant</span>
+      </div>
+      <div class="task-item" id="task-shopify-setup">
+        <span>Shopify store setup</span>
+        <span class="task-time">5d</span>
+      </div>
+    </div>
+
+    <div class="teams-section">
+      <span>Teams</span>
+      <span class="badge">Beta</span>
+    </div>
+
+    <div class="sidebar-spacer"></div>
+
+    <div class="sidebar-bottom">
+      <button class="share-earn">
+        <span class="gift-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"></rect><rect x="5" y="12" width="14" height="9" rx="1"></rect><line x1="12" y1="8" x2="12" y2="21"></line><path d="M12 8c-1.5-3-6-3.5-6-1s2.7 1 6 1Z"></path><path d="M12 8c1.5-3 6-3.5 6-1s-2.7 1-6 1Z"></path></svg>
+        </span>
+        <span class="share-earn-text">
+          <span class="share-title">Share &amp; Earn</span>
+          <span class="share-sub">Get up to 1,200 Credits</span>
+        </span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+
+      <div class="user-row">
+        <span class="avatar">A</span>
+        <span class="user-name">Alex Carter</span>
+        <button class="upgrade-btn">Pro</button>
+        <button class="icon-btn small user-chevron" title="Account menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===================== MAIN ===================== -->
+  <main class="main">
+    <div class="main-topbar">
+      <span class="topbar-title" id="topbar-title" hidden></span>
+      <div class="topbar-actions">
+        <button class="update-btn">Update</button>
+        <button class="icon-btn" title="Support">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13v-1a8 8 0 0 1 16 0v1"></path><rect x="2.5" y="13" width="4.5" height="6" rx="1.5"></rect><rect x="17" y="13" width="4.5" height="6" rx="1.5"></rect><path d="M20.5 19.5a4 4 0 0 1-4 3.5h-2.5"></path></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="main-content mcp-content">
+
+      <div id="generic-view" class="generic-view" hidden>
+        <h1 class="page-title" id="generic-title"></h1>
+      </div>
+
+      <div id="chat-view" class="mcp-chat">
+        <div class="mcp-scroll" id="mcp-scroll">
+          <div class="mcp-thread" id="mcp-thread">
+
+            <!-- Seeded history: the store was just published, assistant offers a domain -->
+            <div class="mcp-assistant">
+              <div class="chat-agent-row">
+                <span class="agent-avatar chat-agent-avatar">A</span>
+                <span class="chat-agent-name">Accio Assistant</span>
+              </div>
+              <button type="button" class="worked-pill">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                Worked for 17m 40s
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+
+              <div class="chat-body mcp-body">
+                <p>Here's where things stand — the core of your request is <strong>done</strong>.</p>
+
+                <h3 class="chat-heading"><span class="chat-heading-icon done">✓</span> Completed: product found &amp; published</h3>
+                <p>I sourced a real product from an actual supplier listing (Alibaba — Ningbo Pailite Electronics Co., Ltd, an assessed 14-year supplier) and published it to your store <strong>reeieh-11.myshopify.com</strong>:</p>
+                <ul class="chat-list">
+                  <li><strong>Product:</strong> Stainless Steel Electric Milk Frother – Handheld Battery-Powered Coffee Foam Whisk</li>
+                  <li><strong>Status:</strong> ACTIVE · <strong>Price:</strong> ₹599 · <strong>Handle:</strong> <code>stainless-steel-electric-milk-frother</code></li>
+                  <li><strong>Published to:</strong> Online Store channel — verified ACTIVE with image and variant</li>
+                </ul>
+
+                <p>Your store is live, but it's still on a <code class="inline-code">myshopify.com</code> address. I can search, register and connect a real domain for you right here in the chat.</p>
+
+                <!-- ============ DOMAIN NUDGE CARD ============ -->
+                <div class="mcp-nudge" id="mcp-nudge">
+                  <div class="mcp-nudge-top">
+                    <h3 class="mcp-nudge-title">Give your store a real address.</h3>
+                    <div class="mcp-nudge-perks">
+                      <span class="mcp-nudge-perk">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.5 3.2 7.7 7.5 9 4.3-1.3 7.5-4.5 7.5-9V6L12 3Z"></path><path d="m9.5 12 1.8 1.8L15 10"></path></svg>
+                        Instant trust
+                      </span>
+                      <span class="mcp-nudge-perk">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"></polyline><polyline points="15 7 21 7 21 13"></polyline></svg>
+                        More sales
+                      </span>
+                    </div>
+                  </div>
+                  <div class="mcp-nudge-hero">
+                    <span class="mcp-nudge-icon">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><line x1="3" y1="12" x2="21" y2="12"></line><path d="M12 3a13.5 13.5 0 0 1 0 18"></path><path d="M12 3a13.5 13.5 0 0 0 0 18"></path></svg>
+                    </span>
+                    <div class="mcp-nudge-text">
+                      <p class="mcp-nudge-domain">alex.store</p>
+                      <p class="mcp-nudge-sub">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 9.2 8.6 2 9.3l5.5 4.7L5.8 21 12 17.3 18.2 21l-1.7-7 5.5-4.7-7.2-.7Z"></path></svg>
+                        <span>Free for your first year with any paid plan</span>
+                      </p>
+                    </div>
+                    <button type="button" class="mcp-nudge-cta" data-nudge="claim">Claim free with Pro</button>
+                  </div>
+                  <p class="mcp-nudge-alt">Prefer a different name? <button type="button" class="mcp-link-btn" data-nudge="search">Search other domains</button></p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="mcp-composer">
+          <form class="mcp-input-bar" id="mcp-form" autocomplete="off">
+            <textarea id="mcp-input" rows="1" placeholder="Ask anything… (@ to reference files)" aria-label="Message"></textarea>
+            <div class="mcp-toolbar">
+              <button type="button" class="icon-btn small" title="Add">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              </button>
+              <span class="chat-toolbar-pill">Ask <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+              <span class="chat-toolbar-pill">Auto <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+              <span class="mcp-connector-pill" title="Domains MCP server connected">
+                <span class="mcp-dot"></span>
+                Domains MCP
+              </span>
+              <div class="chat-toolbar-spacer"></div>
+              <button type="submit" class="chat-send-btn" id="mcp-send" title="Send">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="6 11 12 5 18 11"></polyline></svg>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+</div>
+
+<!-- ============ PAYMENT MODAL ============ -->
+<div id="payment-modal" class="modal-backdrop" hidden>
+  <div class="modal-card">
+    <button class="modal-close" id="payment-close" aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+
+    <p class="invoice-header">Complete your payment</p>
+    <p class="invoice-amount" id="invoice-amount"></p>
+    <div class="invoice-meta">
+      <div class="invoice-meta-row"><span>Description</span><span id="invoice-desc"></span></div>
+      <div class="invoice-meta-row"><span>Order number</span><span id="invoice-number"></span></div>
+    </div>
+    <div class="invoice-payment-method">
+      <span class="invoice-pm-label" id="invoice-pm-label">Paying with</span>
+
+      <div class="invoice-pm-card" id="invoice-pm-saved">
+        <span class="invoice-pm-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+        </span>
+        <span class="invoice-pm-brand" id="invoice-pm-brand"></span>
+        <span class="invoice-pm-number" id="invoice-pm-number"></span>
+        <span class="invoice-pm-expiry" id="invoice-pm-expiry"></span>
+      </div>
+
+      <div class="invoice-pm-form" id="invoice-pm-form" hidden>
+        <div class="form-field">
+          <input type="text" id="invoice-card-number" value="4242 4242 4242 4242" placeholder="Card number">
+        </div>
+        <div class="form-row">
+          <div class="form-field wide">
+            <input type="text" id="invoice-card-name" value="Alex Carter" placeholder="Name on card">
+          </div>
+          <div class="form-field">
+            <input type="text" id="invoice-card-expiry" value="12/29" placeholder="MM/YY">
+          </div>
+          <div class="form-field">
+            <input type="text" id="invoice-card-cvv" value="123" placeholder="CVV">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="invoice-actions">
+      <button class="btn-black" id="invoice-pay">Pay now</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PRICING MODAL ============ -->
+<div id="pricing-modal" class="pricing-modal-backdrop" hidden>
+  <div class="pricing-topbar">
+    <div class="pricing-logo"><img src="assets/accio-work-logo.png" alt="Accio Work"></div>
+    <div class="pricing-topbar-actions">
+      <button type="button" class="pricing-link-btn" title="Not available in this prototype">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"></rect><path d="M12 8V6a2 2 0 0 0-2-2H7a2 2 0 0 0 0 4h13"></path><line x1="12" y1="13" x2="12" y2="15"></line></svg>
+        Activation code
+      </button>
+      <button type="button" class="pricing-link-btn" title="Not available in this prototype">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><line x1="3" y1="12" x2="21" y2="12"></line><path d="M12 3a13.5 13.5 0 0 1 0 18"></path><path d="M12 3a13.5 13.5 0 0 0 0 18"></path></svg>
+        English
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </button>
+      <button type="button" class="pricing-close" id="pricing-close" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+  </div>
+
+  <h1 class="pricing-heading">Choose the right plan for how you work</h1>
+
+  <div class="pricing-toggle-row">
+    <div class="pricing-segment">
+      <button type="button" class="pricing-segment-btn active">Personal</button>
+      <button type="button" class="pricing-segment-btn" title="Not available in this prototype">Business</button>
+    </div>
+  </div>
+
+  <div class="pricing-toggle-row">
+    <div class="pricing-segment" id="pricing-cycle-toggle">
+      <button type="button" class="pricing-segment-btn active" data-cycle="monthly">Monthly</button>
+      <button type="button" class="pricing-segment-btn" data-cycle="annually">Annually <span class="pricing-save-badge">Save 15%</span></button>
+    </div>
+  </div>
+
+  <div class="pricing-plans">
+    <div class="pricing-plan-card">
+      <div class="pricing-plan-head">
+        <span class="pricing-plan-name">Free</span>
+        <span class="pricing-plan-badge">Auto only</span>
+      </div>
+      <div class="pricing-plan-price"><span class="pricing-plan-amount">$0</span><span class="pricing-plan-unit">USD/month</span></div>
+      <p class="pricing-plan-tagline">For trying it out</p>
+      <button type="button" class="pricing-plan-cta cta-current" disabled>Current plan</button>
+      <ul class="pricing-plan-features">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c0 4.5-2.5 7-7 7 4.5 0 7 2.5 7 7 0-4.5 2.5-7 7-7-4.5 0-7-2.5-7-7Z"></path></svg> Daily credits <strong>20</strong></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c0 4.5-2.5 7-7 7 4.5 0 7 2.5 7 7 0-4.5 2.5-7 7-7-4.5 0-7-2.5-7-7Z"></path></svg> First-time bonus: receive extra credits for the first 7 days</li>
+      </ul>
+      <ul class="pricing-plan-checks">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Best for getting started with simple tasks</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Credits continue at the Free daily rate after the 7-day trial</li>
+      </ul>
+    </div>
+
+    <div class="pricing-plan-card highlight">
+      <div class="pricing-plan-head">
+        <span class="pricing-plan-name">Pro</span>
+        <span class="pricing-plan-badge badge-green">Popular</span>
+      </div>
+      <div class="pricing-plan-price"><span class="pricing-plan-amount" data-price-monthly="19.9" data-price-annually="16.9">$19.9</span><span class="pricing-plan-unit">USD/month</span></div>
+      <p class="pricing-plan-tagline">For everyday tasks</p>
+      <button type="button" class="pricing-plan-cta cta-green" data-plan="Pro">Upgrade to Pro</button>
+      <ul class="pricing-plan-features">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c0 4.5-2.5 7-7 7 4.5 0 7 2.5 7 7 0-4.5 2.5-7 7-7-4.5 0-7-2.5-7-7Z"></path></svg> Membership credits <strong>4000</strong>/month</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c0 4.5-2.5 7-7 7 4.5 0 7 2.5 7 7 0-4.5 2.5-7 7-7-4.5 0-7-2.5-7-7Z"></path></svg> Advanced model <strong>50</strong> uses/3 hrs</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c0 4.5-2.5 7-7 7 4.5 0 7 2.5 7 7 0-4.5 2.5-7 7-7-4.5 0-7-2.5-7-7Z"></path></svg> Daily credits <strong>30</strong></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c0 4.5-2.5 7-7 7 4.5 0 7 2.5 7 7 0-4.5 2.5-7 7-7-4.5 0-7-2.5-7-7Z"></path></svg> Free .store domain for 1 year</li>
+      </ul>
+      <ul class="pricing-plan-checks">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Ideal for quick research, data analysis, and task tracking</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Built for recurring weekly workloads and day-to-day AI tasks</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Limited-time offer: enjoy access to exclusive perks when you subscribe</li>
+      </ul>
+    </div>
+
+    <div class="pricing-plan-card">
+      <div class="pricing-plan-head">
+        <span class="pricing-plan-name">Elite</span>
+        <span class="pricing-plan-badge badge-blue">Advanced</span>
+      </div>
+      <div class="pricing-plan-price"><span class="pricing-plan-amount" data-price-monthly="99" data-price-annually="84.2">$99</span><span class="pricing-plan-unit">USD/month</span></div>
+      <p class="pricing-plan-tagline">For heavy, complex work</p>
+      <button type="button" class="pricing-plan-cta cta-dark" data-plan="Elite">Upgrade to Elite</button>
+      <ul class="pricing-plan-features">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c0 4.5-2.5 7-7 7 4.5 0 7 2.5 7 7 0-4.5 2.5-7 7-7-4.5 0-7-2.5-7-7Z"></path></svg> Membership credits <strong>20000</strong>/month</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c0 4.5-2.5 7-7 7 4.5 0 7 2.5 7 7 0-4.5 2.5-7 7-7-4.5 0-7-2.5-7-7Z"></path></svg> Advanced model <strong>150</strong> uses/3 hrs</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c0 4.5-2.5 7-7 7 4.5 0 7 2.5 7 7 0-4.5 2.5-7 7-7-4.5 0-7-2.5-7-7Z"></path></svg> Daily credits <strong>50</strong></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c0 4.5-2.5 7-7 7 4.5 0 7 2.5 7 7 0-4.5 2.5-7 7-7-4.5 0-7-2.5-7-7Z"></path></svg> Free .store domain for 1 year</li>
+      </ul>
+      <ul class="pricing-plan-checks">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Ideal for complex, multi-step workflows and frequent AI usage</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Built for frequent ongoing use, with more credits and greater flexibility</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Limited-time offer: enjoy access to exclusive perks when you subscribe</li>
+      </ul>
+    </div>
+
+    <div class="pricing-plan-card">
+      <div class="pricing-plan-head">
+        <span class="pricing-plan-name">Ultra</span>
+        <span class="pricing-plan-badge badge-blue">Ultimate</span>
+      </div>
+      <div class="pricing-plan-price"><span class="pricing-plan-amount" data-price-monthly="199" data-price-annually="169.2">$199</span><span class="pricing-plan-unit">USD/month</span></div>
+      <p class="pricing-plan-tagline">For high-volume operations</p>
+      <button type="button" class="pricing-plan-cta cta-dark" data-plan="Ultra">Upgrade to Ultra</button>
+      <ul class="pricing-plan-features">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c0 4.5-2.5 7-7 7 4.5 0 7 2.5 7 7 0-4.5 2.5-7 7-7-4.5 0-7-2.5-7-7Z"></path></svg> Membership credits <strong>40000</strong>/month</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c0 4.5-2.5 7-7 7 4.5 0 7 2.5 7 7 0-4.5 2.5-7 7-7-4.5 0-7-2.5-7-7Z"></path></svg> Unlimited use of high-quality models</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c0 4.5-2.5 7-7 7 4.5 0 7 2.5 7 7 0-4.5 2.5-7 7-7-4.5 0-7-2.5-7-7Z"></path></svg> Daily credits <strong>100</strong></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c0 4.5-2.5 7-7 7 4.5 0 7 2.5 7 7 0-4.5 2.5-7 7-7-4.5 0-7-2.5-7-7Z"></path></svg> Free .store domain for 1 year</li>
+      </ul>
+      <ul class="pricing-plan-checks">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Ideal for demanding, high-volume workflows and the most intensive AI usage</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Built for expert users who need maximum credits and flexibility</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Limited-time offer: enjoy access to exclusive perks when you subscribe</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Top-tier personal plan with every capability included</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CHECKOUT MODAL ============ -->
+<div id="checkout-modal" class="pricing-modal-backdrop" hidden>
+  <div class="checkout-topbar">
+    <button type="button" class="checkout-back" id="checkout-back" aria-label="Back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+    </button>
+    <div class="pricing-logo"><img src="assets/accio-work-logo.png" alt="Accio Work"></div>
+  </div>
+
+  <div class="checkout-layout">
+    <div class="checkout-left">
+      <h1 class="checkout-plan-title" id="checkout-plan-title">Accio Pro plan</h1>
+      <p class="checkout-billed" id="checkout-billed">Billed monthly</p>
+
+      <div class="checkout-billing-row">
+        <span class="checkout-billing-dot"></span>
+        <div class="checkout-billing-text">
+          <span class="checkout-billing-date" id="checkout-billing-date"></span>
+          <span class="checkout-billing-sub">Billing start</span>
+        </div>
+        <span class="checkout-billing-price" id="checkout-billing-price"></span>
+      </div>
+
+      <button type="button" class="checkout-plan-details-toggle" id="checkout-plan-details-toggle">
+        Plan details
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </button>
+      <ul class="checkout-plan-details-list" id="checkout-plan-details-list" hidden></ul>
+
+      <p class="checkout-section-label">Subscribers say</p>
+      <div class="checkout-testimonials">
+        <div class="checkout-testimonial">
+          <p class="checkout-quote">"Went from idea to a live storefront in an afternoon — the agent just handled it."</p>
+          <div class="checkout-reviewer">
+            <span class="checkout-avatar" style="background:#7c3aed">JM</span>
+            <div>
+              <p class="checkout-reviewer-name">Jamie M.</p>
+              <p class="checkout-reviewer-meta">United States · DTC · Team 1-5</p>
+            </div>
+          </div>
+        </div>
+        <div class="checkout-testimonial">
+          <p class="checkout-quote">"The extra daily credits alone paid for the upgrade in the first week."</p>
+          <div class="checkout-reviewer">
+            <span class="checkout-avatar" style="background:#0891b2">RK</span>
+            <div>
+              <p class="checkout-reviewer-name">Riya K.</p>
+              <p class="checkout-reviewer-meta">India · Sourcing agent · Multi-client</p>
+            </div>
+          </div>
+        </div>
+        <div class="checkout-testimonial">
+          <p class="checkout-quote">"Cut my weekly store admin in half. Wish I'd upgraded sooner."</p>
+          <div class="checkout-reviewer">
+            <span class="checkout-avatar" style="background:#059669">TS</span>
+            <div>
+              <p class="checkout-reviewer-name">Tom S.</p>
+              <p class="checkout-reviewer-meta">United Kingdom · Solo founder</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="checkout-right">
+      <p class="checkout-section-label">Payment method</p>
+
+      <div class="checkout-card-box">
+        <div class="checkout-card-option">
+          <span class="checkout-radio-dot"></span>
+          <span class="checkout-card-option-label">Add a new card</span>
+          <span class="checkout-card-networks">
+            <span class="card-badge">VISA</span>
+            <span class="card-badge">MC</span>
+            <span class="card-badge">AMEX</span>
+          </span>
+        </div>
+
+        <div class="checkout-field">
+          <input type="text" id="checkout-card-number" value="4242 4242 4242 4242" placeholder="Card number *">
+        </div>
+        <div class="checkout-field-row">
+          <input type="text" id="checkout-given-name" value="Alex" placeholder="Given name(s) *">
+          <input type="text" id="checkout-surname" value="Carter" placeholder="Surname *">
+        </div>
+        <div class="checkout-field-row">
+          <input type="text" id="checkout-expiry" value="12/29" placeholder="Expire in MM/YY *">
+          <input type="text" id="checkout-cvv" value="123" placeholder="CVV/CSC *">
+        </div>
+      </div>
+
+      <div class="checkout-card-option checkout-applepay" title="Not available in this prototype">
+        <span class="checkout-radio-dot" style="border-color: var(--border-strong);"></span>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 2.7c.1 1-.3 1.9-.9 2.6-.6.7-1.6 1.3-2.6 1.2-.1-1 .4-2 1-2.6.6-.7 1.7-1.2 2.5-1.2ZM19.7 17.1c-.4.9-.9 1.8-1.6 2.6-1 1.2-2 2.4-3.4 2.4-1.4 0-1.8-.9-3.4-.9-1.6 0-2.1.9-3.4.9-1.4.1-2.5-1.3-3.5-2.5-1.9-2.4-3.4-6.8-1.4-9.8 1-1.5 2.7-2.4 4.3-2.4 1.4 0 2.6.9 3.4.9.8 0 2.2-1.1 3.8-1 .6 0 2.5.2 3.7 1.9-.1.1-2.2 1.3-2.2 3.7 0 2.9 2.5 3.9 2.7 4.2Z"></path></svg>
+        Apple Pay
+      </div>
+
+      <div class="checkout-divider"><span>Or</span></div>
+
+      <button type="button" class="checkout-link-pay" title="Not available in this prototype">Pay with <strong>link</strong></button>
+
+      <div class="checkout-summary">
+        <div class="checkout-summary-row">
+          <span class="checkout-currency">USD</span>
+          <span class="checkout-total" id="checkout-total">USD 19.90</span>
+          <a href="#" class="checkout-promo" title="Not available in this prototype">Add promotion code</a>
+        </div>
+        <button type="button" class="checkout-subscribe-btn" id="checkout-subscribe-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.5 3.2 7.7 7.5 9 4.3-1.3 7.5-4.5 7.5-9V6L12 3Z"></path></svg>
+          Subscribe
+        </button>
+        <p class="checkout-terms">By subscribing, you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a> and authorize Accio.com to charge you automatically until you cancel.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="checkout-success-overlay" id="checkout-success-overlay" hidden>
+    <div class="checkout-success-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+    </div>
+    <p class="checkout-success-title" id="checkout-success-title">You're now on the Pro plan!</p>
+  </div>
+</div>
+
+<script src="pricing.js"></script>
+<script src="checkout.js"></script>
+<script src="mcp.js"></script>
+</body>
+</html>

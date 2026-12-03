@@ -14,6 +14,8 @@
 
   const state = {
     hasRegisteredFirstDomain: false,
+    isPaidPlan: false,
+    lastBase: 'alex',
     domains: [],
     busy: false,
     savedCard: { brand: 'Visa', last4: '4242', expiry: '12/27' },
@@ -40,7 +42,8 @@
   const ICON_GLOBE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><line x1="3" y1="12" x2="21" y2="12"></line><path d="M12 3a13.5 13.5 0 0 1 0 18"></path><path d="M12 3a13.5 13.5 0 0 0 0 18"></path></svg>';
   const ICON_PLUG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"></path><path d="M9 8V2"></path><path d="M15 8V2"></path><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"></path></svg>';
   const ICON_CHEV = '<svg class="mcp-tool-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>';
-  const ICON_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+  const ICON_SPARK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 9.2 8.6 2 9.3l5.5 4.7L5.8 21 12 17.3 18.2 21l-1.7-7 5.5-4.7-7.2-.7Z"></path></svg>';
+  const ICON_CHECK ='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
 
   /* ---------- Elements ---------- */
   const threadEl = $('mcp-thread');
@@ -129,6 +132,7 @@
   const SEARCH_RE = /\b(find|search|look|check|register|buy|domain|domains|name|available|availability)\b|\.(store|com|online)\b/;
   const CONNECT_RE = /\b(connect|dns|point|link)\b/;
   const MORE_RE = /\b(another|different|other|more)\b/;
+  const UPGRADE_RE = /\b(pro|upgrade|subscribe|paid plan|claim free)\b/;
   const CHATTER = new Set(['hi', 'hello', 'hey', 'thanks', 'thank', 'ok', 'okay', 'yes', 'no', 'sure', 'cool', 'great']);
   // A lone brand-like word ("milkfrother") is treated as a name to search; other chatter isn't.
   const isBareName = (t) => /^[a-z0-9-]{2,30}$/.test(t.trim()) && !CHATTER.has(t.trim());
@@ -143,8 +147,11 @@
   }
 
   /* ---------- Domain options ---------- */
+  // The free .store only unlocks once the user is on a paid plan, and only for their first domain.
+  const freeEligible = () => state.isPaidPlan && !state.hasRegisteredFirstDomain;
+
   function buildOptions(base, typedTld) {
-    const first = !state.hasRegisteredFirstDomain;
+    const first = freeEligible();
     const storeOpt = (domain, extra) => Object.assign({
       domain, free: first, price: first ? 0 : HERO.freeRenew, renewPrice: HERO.freeRenew,
     }, extra);
@@ -208,6 +215,7 @@
         registerBtn.textContent = 'Register ' + o.domain;
       });
       optsEl.appendChild(btn);
+      if (o.hero && !state.isPaidPlan) optsEl.appendChild(renderUpsell(base));
     });
 
     registerBtn.addEventListener('click', () => {
@@ -215,6 +223,19 @@
       startRegistration(card, selected);
     });
     return card;
+  }
+
+  // Shown under the recommended .store while the user is still on the free plan.
+  function renderUpsell(base) {
+    const n = h('div', 'mcp-upsell',
+      '<span class="mcp-upsell-icon">' + ICON_SPARK + '</span>' +
+      '<p class="mcp-upsell-text"><strong>' + base + '.store is free with any paid plan.</strong> Claim it at no cost for your first year.</p>' +
+      '<button type="button" class="btn-green">Claim free with Pro</button>');
+    n.querySelector('.btn-green').addEventListener('click', () => {
+      if (state.busy) return;
+      startUpgrade(base, null);
+    });
+    return n;
   }
 
   function lockResults(card, text) {
@@ -233,7 +254,8 @@
   /* ---------- Search flow ---------- */
   async function runSearch(parsed) {
     const { base, typedTld } = parsed;
-    const first = !state.hasRegisteredFirstDomain;
+    const first = freeEligible();
+    state.lastBase = base;
     const body = startAssistant();
     await sleep(450);
     await toolCall(body, {
@@ -244,20 +266,24 @@
       status: 'Found 5 options',
       ms: 1000,
     });
-    say(body, first
-      ? 'Good news — <strong>' + base + '.store</strong> is available, and with your Pro plan your first domain is <strong>free for the first year</strong>. Here are all 5 options:'
-      : '<strong>' + base + '.store</strong> is available. Here are 5 options for <strong>' + base + '</strong>:');
+    if (first) {
+      say(body, 'Good news — <strong>' + base + '.store</strong> is available, and with your Pro plan your first domain is <strong>free for the first year</strong>. Here are all 5 options:');
+    } else if (!state.isPaidPlan) {
+      say(body, '<strong>' + base + '.store</strong> is available. Here are 5 options for <strong>' + base + '</strong> — and the first <code>.store</code> is free with any paid plan:');
+    } else {
+      say(body, '<strong>' + base + '.store</strong> is available. Here are 5 options for <strong>' + base + '</strong>:');
+    }
     put(body, renderResults(base, typedTld));
     say(body, 'Pick the one you like and I\'ll take it from there.');
     chipsRow(body, ['Search a different name']);
   }
 
   /* ---------- Registration flow ---------- */
-  async function startRegistration(card, opt) {
+  async function startRegistration(card, opt, userText) {
     state.busy = true; // reserve synchronously so a double click can't start two flows
-    lockResults(card, 'Selected: <strong>' + opt.domain + '</strong> · ' + priceLabel(opt));
+    if (card) lockResults(card, 'Selected: <strong>' + opt.domain + '</strong> · ' + priceLabel(opt));
     setBusy(true);
-    addUser('Register ' + opt.domain);
+    addUser(userText || 'Register ' + opt.domain);
     const body = startAssistant();
     await sleep(450);
     await toolCall(body, {
@@ -343,8 +369,9 @@
           amount: opt.price,
           description: 'Domain registration for ' + opt.domain,
           onPay: () => {
+            const cardInfo = currentCard();
             lockRegistrant(card, 'Paid ' + fmtMoney(opt.price) + ' — registering…');
-            finishRegistration(opt, true);
+            finishRegistration(opt, true, cardInfo);
           },
         });
       }
@@ -373,7 +400,7 @@
     setBusy(false);
   }
 
-  async function finishRegistration(opt, paid) {
+  async function finishRegistration(opt, paid, cardInfo) {
     setBusy(true);
     addUser(paid ? 'Confirm and pay ' + fmtMoney(opt.price) : 'Confirm registration');
     const body = startAssistant();
@@ -384,7 +411,7 @@
     await toolCall(body, {
       tool: 'register_domain',
       args: '"' + opt.domain + '", years: 1',
-      request: 'register_domain({\n  domain: "' + opt.domain + '",\n  years: 1,\n  payment: "' + (paid ? 'saved_card_' + state.savedCard.last4 : 'first_year_free') + '"\n})',
+      request: 'register_domain({\n  domain: "' + opt.domain + '",\n  years: 1,\n  payment: "' + (paid ? 'card_' + cardInfo.last4 : 'first_year_free') + '"\n})',
       response: '{\n  status: "registered",\n  domain: "' + opt.domain + '",\n  expires: "' + isoDate(expiry) + '"\n}',
       status: 'Registered',
       ms: 1300,
@@ -398,7 +425,7 @@
     state.hasRegisteredFirstDomain = true;
     lockAllResults();
 
-    say(body, 'Done — <strong>' + opt.domain + '</strong> is yours for the next year' + (paid ? ' (paid ' + fmtMoney(opt.price) + ' with ' + state.savedCard.brand + ' •••• ' + state.savedCard.last4 + ')' : '') + '.');
+    say(body, 'Done — <strong>' + opt.domain + '</strong> is yours for the next year' + (paid ? ' (paid ' + fmtMoney(opt.price) + ' with ' + cardInfo.brand + ' •••• ' + cardInfo.last4 + ')' : '') + '.');
     put(body, renderDomainCard(rec));
     say(body, 'It\'s registered but not pointing anywhere yet. Want me to connect it to your Shopify store?');
     chipsRow(body, ['Connect it to my Shopify store', 'Find another domain']);
@@ -412,6 +439,48 @@
       '<p class="mcp-domain-name">' + rec.domain + ' <span class="status-badge active">Active</span>' + (rec.primary ? ' <span class="status-badge">Primary</span>' : '') + '</p>' +
       '<p class="mcp-domain-meta">Expires ' + fmtDate(rec.expiry) + ' · Renews at ' + fmtMoney(rec.renewPrice) + '/yr · Auto-renew on</p></div></div>';
     return card;
+  }
+
+  /* ---------- Upgrade flow (free plan -> paid plan) ---------- */
+  // Caller has already set busy and posted the user's message.
+  async function upgradeFlow(base) {
+    const body = startAssistant();
+    await sleep(550);
+    say(body, 'Free domains come with any paid Accio plan. Pick a plan and I\'ll pick up right where we left off — <strong>' + base + '.store</strong> will be waiting.');
+    await sleep(900);
+    window.openPricingModal(() => onUpgraded(base), () => onUpgradeDismissed(base));
+  }
+
+  // Button entry point (nudge card / results callout).
+  function startUpgrade(base, nudgeEl) {
+    if (state.busy) return;
+    setBusy(true);
+    if (nudgeEl) nudgeEl.classList.add('is-used');
+    addUser('Claim ' + base + '.store free with Pro');
+    upgradeFlow(base).finally(() => setBusy(false));
+  }
+
+  async function onUpgraded(base) {
+    setBusy(true);
+    state.isPaidPlan = true;
+    lockAllResults();
+    const body = startAssistant();
+    await sleep(700);
+    say(body, 'You\'re on <strong>Pro</strong> now — your first <code>.store</code> domain is free for the first year, and your card is saved for anything else. Here are your options for <strong>' + base + '</strong>:');
+    put(body, renderResults(base, null));
+    chipsRow(body, ['Search a different name']);
+    setBusy(false);
+  }
+
+  async function onUpgradeDismissed(base) {
+    const nudge = $('mcp-nudge');
+    if (nudge) nudge.classList.remove('is-used');
+    setBusy(true);
+    const body = startAssistant();
+    await sleep(500);
+    say(body, 'No problem — <strong>' + base + '.store</strong> stays available. Want to give it another go?');
+    chipsRow(body, ['Claim free with Pro', 'Search other domains']);
+    setBusy(false);
   }
 
   /* ---------- Connect-to-store flow ---------- */
@@ -498,7 +567,10 @@
     try {
       const t = text.toLowerCase();
       const parsed = parseQuery(text);
-      if (CONNECT_RE.test(t) && lastDomain()) {
+      if (UPGRADE_RE.test(t)) {
+        if (state.isPaidPlan) await alreadyPaid();
+        else await upgradeFlow(state.lastBase);
+      } else if (CONNECT_RE.test(t) && lastDomain()) {
         await connectFlow(lastDomain());
       } else if (MORE_RE.test(t) && !parsed.explicit) {
         await askName();
@@ -510,6 +582,13 @@
     } finally {
       setBusy(false);
     }
+  }
+
+  async function alreadyPaid() {
+    const body = startAssistant();
+    await sleep(450);
+    say(body, 'You\'re already on a paid plan, so your first <code>.store</code> domain is free. Want me to search for a name?');
+    chipsRow(body, ['Search other domains']);
   }
 
   async function askName() {
@@ -556,20 +635,51 @@
   threadEl.addEventListener('click', (e) => {
     const chip = e.target.closest('.mcp-chip');
     if (chip) send(chip.textContent);
+    const nudge = e.target.closest('[data-nudge]');
+    if (nudge) handleNudge(nudge);
   });
+
+  function handleNudge(btn) {
+    if (state.busy) return;
+    if (btn.dataset.nudge === 'claim') {
+      startUpgrade('alex', btn.closest('.mcp-nudge'));
+    } else {
+      send('Search other domains');
+    }
+  }
 
   /* ---------- Payment popup ---------- */
   const modalEl = $('payment-modal');
+  const payBtn = $('invoice-pay');
   let pendingPay = null;
+  let processing = false;
+
+  function currentCard() {
+    if (state.isPaidPlan) return { brand: state.savedCard.brand, last4: state.savedCard.last4 };
+    const digits = $('invoice-card-number').value.replace(/\D/g, '');
+    const brand = digits.startsWith('4') ? 'Visa' : digits.startsWith('5') ? 'Mastercard' : 'Card';
+    return { brand, last4: digits.slice(-4) || '0000' };
+  }
 
   function openPayment({ amount, description, onPay }) {
     pendingPay = onPay;
+    processing = false;
+    payBtn.className = 'btn-black';
+    payBtn.disabled = false;
+    payBtn.textContent = 'Pay now';
     $('invoice-amount').textContent = fmtMoney(amount);
     $('invoice-desc').textContent = description;
     $('invoice-number').textContent = 'ORD-' + Math.floor(100000 + Math.random() * 900000);
-    $('invoice-pm-brand').textContent = state.savedCard.brand;
-    $('invoice-pm-number').textContent = '•••• ' + state.savedCard.last4;
-    $('invoice-pm-expiry').textContent = 'Expires ' + state.savedCard.expiry;
+    // Free-plan users have no card on file yet, so they enter one; subscribers see their saved card.
+    const hasSavedCard = state.isPaidPlan;
+    $('invoice-pm-saved').hidden = !hasSavedCard;
+    $('invoice-pm-form').hidden = hasSavedCard;
+    $('invoice-pm-label').textContent = hasSavedCard ? 'Paying with' : 'Add a card to pay with';
+    if (hasSavedCard) {
+      $('invoice-pm-brand').textContent = state.savedCard.brand;
+      $('invoice-pm-number').textContent = '•••• ' + state.savedCard.last4;
+      $('invoice-pm-expiry').textContent = 'Expires ' + state.savedCard.expiry;
+    }
     modalEl.classList.remove('closing');
     modalEl.hidden = false;
   }
@@ -584,12 +694,22 @@
     }, 200);
   }
 
-  $('invoice-pay').addEventListener('click', () => {
+  payBtn.addEventListener('click', async () => {
+    if (processing || !pendingPay) return;
+    processing = true;
     const fn = pendingPay;
+    payBtn.classList.add('is-processing');
+    payBtn.innerHTML = '<span class="btn-spin"></span>Processing payment…';
+    await sleep(2000);
+    payBtn.classList.remove('is-processing');
+    payBtn.classList.add('is-success');
+    payBtn.innerHTML = ICON_CHECK + 'Payment successful';
+    await sleep(800);
     pendingPay = null;
-    closePayment(fn);
+    closePayment(() => { processing = false; fn(); });
   });
   $('payment-close').addEventListener('click', () => {
+    if (processing) return;
     pendingPay = null;
     closePayment();
   });

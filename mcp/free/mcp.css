@@ -109,7 +109,7 @@ code, .inline-code {
 .btn-ghost:hover { background: var(--gray-bg); }
 
 .free-badge {
-  display: inline-flex; align-items: center; gap: 4px; background: var(--green-bg); color: var(--green-dark);
+  display: inline-block; line-height: 1.5; background: var(--green-bg); color: var(--green-dark);
   font-size: 11px; font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase;
   padding: 3px 8px; border-radius: var(--radius-full); white-space: nowrap;
 }
@@ -121,10 +121,47 @@ code, .inline-code {
 }
 .status-badge.active { background: var(--green-bg); color: var(--green-dark); }
 .price-chip {
-  display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 700; padding: 4px 10px;
+  display: inline-block; line-height: 1.5; font-size: 12.5px; font-weight: 700; padding: 4px 10px;
   border-radius: var(--radius-full); background: var(--green-bg); color: var(--green-dark);
 }
 .price-chip.paid { background: var(--gray-bg); color: var(--text-secondary); }
+
+/* ===================== First nudge card ===================== */
+.mcp-nudge {
+  margin: 6px 0 4px; padding: 22px 24px 18px; border: 1.5px solid #a7e8cf; border-radius: 20px;
+  background: linear-gradient(180deg, #f6fdf9 0%, #fff 100%); box-shadow: 0 8px 28px rgba(5, 150, 105, 0.08);
+}
+.mcp-nudge-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 16px; margin-bottom: 16px; }
+.mcp-nudge-title { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
+.mcp-nudge-perks { display: flex; flex-wrap: wrap; gap: 8px; }
+.mcp-nudge-perk { display: inline-flex; align-items: center; gap: 5px; background: #fff; color: var(--green-dark); font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: var(--radius-full); border: 1px solid #d3f3e4; }
+.mcp-nudge-perk svg { width: 13px; height: 13px; }
+.mcp-nudge-hero { display: flex; align-items: center; gap: 18px; background: var(--green-bg); border: 1px solid #86e0bb; border-radius: 16px; padding: 20px 22px; }
+.mcp-nudge-icon { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; background: #fff; color: var(--green-dark); flex: 0 0 auto; }
+.mcp-nudge-icon svg { width: 26px; height: 26px; }
+.mcp-nudge-text { flex: 1; min-width: 0; }
+.mcp-nudge-domain { margin: 0 0 6px; font-size: 26px; font-weight: 800; letter-spacing: -0.01em; display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.mcp-nudge-sub { margin: 0; display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--text-secondary); line-height: 1.4; }
+.mcp-nudge-sub svg { width: 14px; height: 14px; flex: 0 0 auto; color: var(--green-dark); }
+.mcp-nudge-cta {
+  flex: 0 0 auto; white-space: nowrap; border: none; background: var(--green); color: #fff;
+  font-size: 15px; font-weight: 700; font-family: inherit; padding: 14px 26px; border-radius: var(--radius-full); cursor: pointer;
+  box-shadow: 0 4px 14px rgba(5, 150, 105, 0.3);
+}
+.mcp-nudge-cta:hover { background: var(--green-dark); }
+.mcp-nudge-alt { margin: 14px 2px 0; font-size: 13px; color: var(--text-secondary); line-height: 1.4; }
+.mcp-nudge-alt .mcp-link-btn { margin-left: 2px; }
+.mcp-nudge.is-used { opacity: 0.55; pointer-events: none; box-shadow: none; }
+.mcp-thread.is-busy .mcp-nudge { pointer-events: none; }
+@media (max-width: 760px) {
+  .mcp-nudge-hero { flex-wrap: wrap; }
+  .mcp-nudge-cta { width: 100%; }
+}
+
+/* ===================== Loading states ===================== */
+.btn-black.is-processing, .btn-black.is-success { pointer-events: none; opacity: 1; }
+.btn-black.is-success { background: var(--green); }
+.btn-black.is-success svg { width: 15px; height: 15px; vertical-align: -2px; margin-right: 6px; }
 
 /* ===================== Inline cards ===================== */
 .mcp-card { border: 1px solid var(--border); border-radius: var(--radius-lg); background: #fff; padding: 16px; margin: 4px 0 18px; }
@@ -295,3 +332,31 @@ code, .inline-code {
   .mcp-card-actions { width: 100%; }
   .mcp-card-actions > * { flex: 1; }
 }
+
+/* ===================== Free funnel additions ===================== */
+.btn-green {
+  border: none; background: var(--green); color: #fff; font-size: 13.5px; font-weight: 700; font-family: inherit;
+  padding: 10px 18px; border-radius: var(--radius-full); cursor: pointer; white-space: nowrap; flex: 0 0 auto;
+}
+.btn-green:hover { background: var(--green-dark); }
+.mcp-thread.is-busy .btn-green { opacity: 0.6; pointer-events: none; }
+
+.mcp-upsell {
+  display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px;
+  background: var(--green-bg-soft); border: 1px dashed #86e0bb;
+}
+.mcp-upsell-icon { display: flex; color: var(--green-dark); flex: 0 0 auto; }
+.mcp-upsell-icon svg { width: 18px; height: 18px; }
+.mcp-upsell-text { flex: 1; min-width: 0; margin: 0; font-size: 13px; line-height: 1.45; color: var(--text-secondary); }
+.mcp-upsell-text strong { color: var(--text-primary); }
+.mcp-results.is-locked .mcp-upsell { opacity: 0.5; pointer-events: none; }
+
+.form-row { display: flex; gap: 10px; }
+.form-field { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0; }
+.form-field.wide { flex: 2; }
+.form-field input {
+  border: 1px solid var(--border-strong); border-radius: 10px; padding: 10px 12px; font-size: 13.5px;
+  font-family: inherit; color: var(--text-primary); outline: none; background: #fff; width: 100%;
+}
+.form-field input:focus { border-color: #b7bcc4; }
+.invoice-pm-form { display: flex; flex-direction: column; gap: 10px; }

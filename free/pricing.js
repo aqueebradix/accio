@@ -13,9 +13,11 @@
   }
 
   let pendingOnSuccess = null;
+  let pendingOnDismiss = null;
 
-  function openPricingModal(onSuccess) {
+  function openPricingModal(onSuccess, onDismiss) {
     pendingOnSuccess = onSuccess || null;
+    pendingOnDismiss = onDismiss || null;
     modalEl.classList.remove('closing');
     modalEl.hidden = false;
   }
@@ -30,7 +32,13 @@
     }, 180);
   }
 
-  closeBtn.addEventListener('click', closePricingModal);
+  closeBtn.addEventListener('click', () => {
+    const onDismiss = pendingOnDismiss;
+    pendingOnSuccess = null;
+    pendingOnDismiss = null;
+    closePricingModal();
+    if (onDismiss) window.setTimeout(onDismiss, 200);
+  });
 
   cycleToggle.addEventListener('click', (e) => {
     const btn = e.target.closest('.pricing-segment-btn');
@@ -49,9 +57,11 @@
       const planName = btn.getAttribute('data-plan');
       const cycle = getActiveCycle();
       const onSuccess = pendingOnSuccess;
+      const onDismiss = pendingOnDismiss;
       pendingOnSuccess = null;
+      pendingOnDismiss = null;
       closePricingModal();
-      if (typeof window.openCheckoutModal === 'function') window.openCheckoutModal(planName, cycle, onSuccess);
+      if (typeof window.openCheckoutModal === 'function') window.openCheckoutModal(planName, cycle, onSuccess, onDismiss);
     });
   });
 })();

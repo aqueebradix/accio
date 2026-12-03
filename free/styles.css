@@ -322,3 +322,11 @@ html, body {
   color: var(--text-primary);
   margin: 4px 0 0;
 }
+
+/* ---------- Button loading spinner ---------- */
+.btn-spin {
+  display: inline-block; width: 14px; height: 14px; border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.35); border-top-color: #fff;
+  animation: btn-spin-rot 0.7s linear infinite; vertical-align: -2px; margin-right: 8px;
+}
+@keyframes btn-spin-rot { to { transform: rotate(360deg); } }

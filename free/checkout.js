@@ -53,13 +53,20 @@
     return d.toLocaleDateString('en-US', { year: 'numeric', month: '2-digit', day: '2-digit' }).split('/').reverse().join('-');
   }
 
+  const subscribeHtml = subscribeBtn.innerHTML;
   let pendingOnSuccess = null;
+  let pendingOnDismiss = null;
+  let subscribing = false;
 
-  function openCheckoutModal(planName, cycle, onSuccess) {
+  function openCheckoutModal(planName, cycle, onSuccess, onDismiss) {
     const plan = PLAN_DATA[planName];
     if (!plan) return;
 
     pendingOnSuccess = onSuccess || null;
+    pendingOnDismiss = onDismiss || null;
+    subscribing = false;
+    subscribeBtn.innerHTML = subscribeHtml;
+    subscribeBtn.disabled = false;
 
     const price = cycle === 'annually' ? plan.priceAnnually : plan.priceMonthly;
 
@@ -92,7 +99,14 @@
     }, 180);
   }
 
-  backBtn.addEventListener('click', closeCheckoutModal);
+  backBtn.addEventListener('click', () => {
+    if (subscribing) return;
+    const onDismiss = pendingOnDismiss;
+    pendingOnSuccess = null;
+    pendingOnDismiss = null;
+    closeCheckoutModal();
+    if (onDismiss) window.setTimeout(onDismiss, 200);
+  });
 
   detailsToggle.addEventListener('click', () => {
     const willOpen = detailsList.hidden;
@@ -101,18 +115,27 @@
   });
 
   subscribeBtn.addEventListener('click', () => {
+    if (subscribing) return;
+    subscribing = true;
     const onSuccess = pendingOnSuccess;
     pendingOnSuccess = null;
-    successOverlay.hidden = false;
+    pendingOnDismiss = null;
+    subscribeBtn.disabled = true;
+    subscribeBtn.innerHTML = '<span class="btn-spin"></span>Processing…';
+
+    // Authorise the card first, then celebrate.
     window.setTimeout(() => {
-      closeCheckoutModal();
+      successOverlay.hidden = false;
       window.setTimeout(() => {
-        if (typeof onSuccess === 'function') {
-          onSuccess();
-        } else if (typeof window.goToDomains === 'function') {
-          window.goToDomains();
-        }
-      }, 200);
-    }, 1600);
+        closeCheckoutModal();
+        window.setTimeout(() => {
+          if (typeof onSuccess === 'function') {
+            onSuccess();
+          } else if (typeof window.goToDomains === 'function') {
+            window.goToDomains();
+          }
+        }, 200);
+      }, 1600);
+    }, 2000);
   });
 })();
